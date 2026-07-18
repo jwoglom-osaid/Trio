@@ -4,6 +4,11 @@ on:
   # No schedule: GitHub disables scheduled build workflows in forks. Start by hand.
   # workflow_call and run_type "weekly" are kept for a future scheduled caller.
   workflow_dispatch:
+    inputs:
+      skip_upstream_sync:
+        description: "Skip syncing upstream changes before building (build the fork as-is)"
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       run_type:
@@ -152,7 +157,8 @@ jobs:
       - name: Sync upstream changes
         if: | # do not run the upstream sync action on the upstream repository
           steps.workflow-permission.outputs.has_permission == 'true' &&
-          vars.SCHEDULED_SYNC != 'false' && github.repository_owner != 'nightscout'
+          vars.SCHEDULED_SYNC != 'false' && github.repository_owner != 'nightscout' &&
+          inputs.skip_upstream_sync != true
         id: sync
         uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.2
         with:
