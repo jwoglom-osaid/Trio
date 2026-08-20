@@ -68,6 +68,7 @@ final class ProfileTestNightscoutManager: NightscoutManager {
     func fetchIfNeeded() -> AnyPublisher<[BloodGlucose], Never> { Just([]).eraseToAnyPublisher() }
     func sourceInfo() -> [String: Any]? { nil }
     func fetchGlucose(since _: Date) async -> [BloodGlucose] { [] }
+    func fetchGlucose(since _: Date, until _: Date) async -> [BloodGlucose] { [] }
     func fetchCarbs() async -> (entries: [CarbsEntry], siteURL: String?) { ([], nil) }
     func fetchTempTargets() async -> [TempTarget] { [] }
     func deleteCarbs(withID _: String) async -> Bool { true }
